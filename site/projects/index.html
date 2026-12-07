@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | The Security Positivist</title>
+  <meta name="description" content="Projects by Esteban Hernandez, The Security Positivist. IMAP-MCP: a security-first MCP server for IMAP mail.">
+  <meta name="author" content="Esteban Hernandez">
+  <link rel="canonical" href="https://estebanhernandez.me/projects/">
+  <meta property="og:title" content="Projects | The Security Positivist">
+  <meta property="og:description" content="Security-first projects, with the code in public.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estebanhernandez.me/projects/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M10 16.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --fg: #16191d;
+      --muted: #5b6168;
+      --accent: #0f766e;
+      --accent-fg: #ffffff;
+      --rule: #dedbd2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101315;
+        --fg: #ecebe6;
+        --muted: #9aa1a8;
+        --accent: #5eead4;
+        --accent-fg: #0b1412;
+        --rule: #262b2f;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 400 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+    .skip {
+      position: absolute;
+      left: -9999px;
+    }
+    .skip:focus { left: 16px; top: 16px; background: var(--bg); padding: 8px 12px; }
+    main { padding: 56px 24px 32px; }
+    .wrap { width: 100%; max-width: 640px; margin: 0 auto; }
+    .name {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .name a { color: var(--muted); text-decoration: none; }
+    .name a:hover { color: var(--fg); }
+    h1, h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(40px, 8vw, 60px); line-height: 1.04; }
+    .lede { color: var(--muted); margin-top: 20px; max-width: 34em; }
+    .rule { border: 0; border-top: 1px solid var(--rule); margin: 40px 0 32px; }
+    h2 { font-size: clamp(28px, 5vw, 36px); line-height: 1.15; }
+    .meta { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .summary {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(19px, 3vw, 22px);
+      line-height: 1.4;
+      color: var(--accent);
+      margin-top: 16px;
+    }
+    p { margin-top: 16px; }
+    h3 {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 36px;
+    }
+    .decisions { list-style: none; padding: 0; margin-top: 8px; }
+    .decisions li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .decisions li:last-child { border-bottom: 0; }
+    .decisions strong { display: block; font-weight: 500; }
+    .decisions span { display: block; color: var(--muted); margin-top: 4px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    .cta svg { width: 18px; height: 18px; fill: currentColor; }
+    .soon { font-size: 15px; color: var(--muted); }
+    .soon strong { color: var(--fg); font-weight: 500; }
+    footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--fg); }
+    @media (prefers-reduced-motion: reduce) {
+      .cta { transition: none; }
+      .cta:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <main id="content">
+    <div class="wrap">
+      <p class="name"><a href="/">Esteban Hernandez</a></p>
+      <h1>Projects</h1>
+      <p class="lede">Things I have built to test how I think about security. The code is public, so you can judge the decisions for yourself.</p>
+
+      <hr class="rule">
+
+      <article aria-labelledby="imap-mcp">
+        <h2 id="imap-mcp">IMAP-MCP</h2>
+        <p class="meta">Open source, MIT licence. First public release, version 0.1.</p>
+        <p class="summary">A security-first MCP server that lets an AI assistant read a mailbox under rules its owner controls.</p>
+        <p>A mailbox mixes private data with text written by strangers. Give an agent a way to send, and one crafted email could make it leak the rest. So the real question was not how to connect an agent to mail, but how much it should be allowed to do, and who decides each time it wants to do more.</p>
+
+        <h3>The decisions, and why</h3>
+        <ul class="decisions">
+          <li>
+            <strong>Read-only by default, enforced in code.</strong>
+            <span>IMAP has no read-only credential: an app password can do anything. So the guarantee has to live in the code, and a test fails if a write command appears anywhere it should not. Reading does not even mark mail as read.</span>
+          </li>
+          <li>
+            <strong>Every attachment approved by a person.</strong>
+            <span>Reading an attachment needs a yes in a native macOS dialog, raised by the server outside the chat, so neither the model nor an email can answer it. No is the default, and no answer means no.</span>
+          </li>
+          <li>
+            <strong>Drafts are the ceiling. Nothing is sent.</strong>
+            <span>There is no sending code at all. The agent can prepare a draft, if the owner turns that on and confirms it; a person presses send in their own mail app. Without a way out, an injected instruction has nowhere to send your data.</span>
+          </li>
+          <li>
+            <strong>Mail content is untrusted input.</strong>
+            <span>Anyone on the internet can put text in front of the model. Message text is labelled as data, hidden content is stripped, and likely injection attempts are flagged for the owner to see. Nothing an email says can widen what the agent may do.</span>
+          </li>
+          <li>
+            <strong>Tested against a fake mail server.</strong>
+            <span>The tests never touch a real mailbox. A fake IMAP server records every command, so the tests can prove the rules hold, down to mail staying unread.</span>
+          </li>
+        </ul>
+
+        <h3>How it was built</h3>
+        <p>Built with AI coding agents. I set the brief, the security requirements and the permission model, made the design decisions, and reviewed the code, the tests and an independent adversarial review by a separate agent. The limits are written down too: macOS only, a personal project at version 0.1, reviewed but not independently audited.</p>
+
+        <a class="cta" href="https://github.com/esaino/IMAP-MCP-public">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+          Read the code on GitHub
+        </a>
+      </article>
+
+      <hr class="rule">
+
+      <p class="soon"><strong>Coming soon: virtual personas.</strong> Personas give perspective, scripts check quotes and counts, an independent model checks the result, and people decide.</p>
+    </div>
+  </main>
+  <footer>
+    <a href="/">Home</a> &middot;
+    <a href="https://github.com/esaino" rel="me noopener">GitHub</a> &middot;
+    <a href="https://www.linkedin.com/in/estebanhernandez/" rel="me noopener">LinkedIn</a>
+    <br>&copy; 2026 Esteban Hernandez
+  </footer>
+</body>
+</html>
